@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientcare Leadtree Ping</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            max-width: 680px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-4px);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8a94a6;
+            font-size: 13px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #eef1f7;
+            padding-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #3d4a5c;
+            margin-bottom: 7px;
+            font-size: 13.5px;
+            letter-spacing: 0.3px;
+        }
+
+        label i {
+            color: #2c5364;
+            margin-right: 5px;
+            font-style: normal;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e3e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.25s ease;
+            background: #f9fbfd;
+            color: #1e2a3a;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        input[type="text"] {
+            font-family: 'Courier New', monospace;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c5364' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 18px;
+            padding-right: 44px;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #2c5364;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(44, 83, 100, 0.12);
+        }
+
+        input[type="text"]::placeholder {
+            color: #a9b4c4;
+            font-weight: 300;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .hint {
+            font-size: 11.5px;
+            color: #97a1b2;
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.4px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        #pingBtn {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(15, 32, 39, 0.35);
+        }
+
+        #pingBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 28px rgba(15, 32, 39, 0.45);
+        }
+
+        #pingBtn:active {
+            transform: translateY(0);
+        }
+
+        #pingBtn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #resetBtn {
+            background: #eef1f7;
+            color: #5a6678;
+        }
+
+        #resetBtn:hover {
+            background: #e2e7f0;
+            transform: translateY(-2px);
+        }
+
+        #resetBtn:active {
+            transform: translateY(0);
+        }
+
+        .response-container {
+            margin-top: 28px;
+            background: #f7f9fc;
+            border-radius: 16px;
+            padding: 20px;
+            border: 2px solid #e8ecf4;
+            transition: border-color 0.3s ease;
+        }
+
+        .response-container:hover {
+            border-color: #2c5364;
+        }
+
+        .response-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .response-header h3 {
+            color: #1e2a3a;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .response-header h3::before {
+            content: "📡";
+            font-size: 18px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .status-badge.ready {
+            background: #e8ecf4;
+            color: #5a6678;
+        }
+
+        .status-badge.loading {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.accepted {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-badge.rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        #responseContent {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            min-height: 110px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.65;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #1e2a3a;
+            border: 1px solid #eef1f7;
+            animation: fadeIn 0.35s ease;
+        }
+
+        #responseContent:empty::before {
+            content: "Waiting for ping...";
+            color: #a9b4c4;
+            font-style: italic;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Clientcare Leadtree Ping</h1>
+        <div class="subtitle">Ping before every call</div>
+
+        <form id="pingForm" autocomplete="off">
+            <div class="form-group">
+                <label for="phoneNumber"><i>📞</i> Phone Number</label>
+                <input type="text" id="phoneNumber" name="phoneNumber" placeholder="XXXXXXXXXX" maxlength="10" inputmode="numeric" pattern="\d{10}" required>
+                <div class="hint">10 digits only, no country code (e.g. 8035551234)</div>
+            </div>
+
+            <div class="form-group">
+                <label for="stateCode"><i>📍</i> State</label>
+                <select id="stateCode" name="stateCode" required>
+                    <option value="" disabled selected>Select a state…</option>
+                    <option value="AL">Alabama</option>
+                    <option value="AK">Alaska</option>
+                    <option value="AZ">Arizona</option>
+                    <option value="AR">Arkansas</option>
+                    <option value="CA">California</option>
+                    <option value="CO">Colorado</option>
+                    <option value="CT">Connecticut</option>
+                    <option value="DE">Delaware</option>
+                    <option value="DC">District of Columbia</option>
+                    <option value="FL">Florida</option>
+                    <option value="GA">Georgia</option>
+                    <option value="HI">Hawaii</option>
+                    <option value="ID">Idaho</option>
+                    <option value="IL">Illinois</option>
+                    <option value="IN">Indiana</option>
+                    <option value="IA">Iowa</option>
+                    <option value="KS">Kansas</option>
+                    <option value="KY">Kentucky</option>
+                    <option value="LA">Louisiana</option>
+                    <option value="ME">Maine</option>
+                    <option value="MD">Maryland</option>
+                    <option value="MA">Massachusetts</option>
+                    <option value="MI">Michigan</option>
+                    <option value="MN">Minnesota</option>
+                    <option value="MS">Mississippi</option>
+                    <option value="MO">Missouri</option>
+                    <option value="MT">Montana</option>
+                    <option value="NE">Nebraska</option>
+                    <option value="NV">Nevada</option>
+                    <option value="NH">New Hampshire</option>
+                    <option value="NJ">New Jersey</option>
+                    <option value="NM">New Mexico</option>
+                    <option value="NY">New York</option>
+                    <option value="NC">North Carolina</option>
+                    <option value="ND">North Dakota</option>
+                    <option value="OH">Ohio</option>
+                    <option value="OK">Oklahoma</option>
+                    <option value="OR">Oregon</option>
+                    <option value="PA">Pennsylvania</option>
+                    <option value="RI">Rhode Island</option>
+                    <option value="SC">South Carolina</option>
+                    <option value="SD">South Dakota</option>
+                    <option value="TN">Tennessee</option>
+                    <option value="TX">Texas</option>
+                    <option value="UT">Utah</option>
+                    <option value="VT">Vermont</option>
+                    <option value="VA">Virginia</option>
+                    <option value="WA">Washington</option>
+                    <option value="WV">West Virginia</option>
+                    <option value="WI">Wisconsin</option>
+                    <option value="WY">Wyoming</option>
+                </select>
+                <div class="hint">Required · select the caller's state</div>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" id="pingBtn">⚡ Send Ping</button>
+                <button type="button" id="resetBtn">🔄 Reset</button>
+            </div>
+        </form>
+
+        <div class="response-container">
+            <div class="response-header">
+                <h3>Response</h3>
+                <span class="status-badge ready" id="statusBadge">Ready</span>
+            </div>
+            <div id="responseContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ------------------------------------------------------------------
+        // Clientcare Leadtree Ping (routed through formifyweb proxy)
+        // ------------------------------------------------------------------
+        const PROXY_URL = 'https://api.formifyweb.com/proxify.php';
+        const API_URL = 'https://tigers-ping.leadtree.workers.dev/tigers/ping';
+        const API_KEY = 'tgp_yc7kGsYN_5NXvyOPGC1SHsbZpMkE5ZOn';
+
+        const form = document.getElementById('pingForm');
+        const phoneInput = document.getElementById('phoneNumber');
+        const stateInput = document.getElementById('stateCode');
+        const pingBtn = document.getElementById('pingBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const statusBadge = document.getElementById('statusBadge');
+        const responseContent = document.getElementById('responseContent');
+
+        function setStatus(text, className) {
+            statusBadge.textContent = text;
+            statusBadge.className = 'status-badge ' + className;
+        }
+
+        function showResponse(text) {
+            responseContent.textContent = text;
+        }
+
+        function resetUI() {
+            phoneInput.value = '';
+            stateInput.selectedIndex = 0;
+            showResponse('');
+            setStatus('Ready', 'ready');
+            phoneInput.focus();
+        }
+
+        async function sendPing(phoneNumber, stateCode) {
+            if (!phoneNumber || !stateCode) {
+                setStatus('Error', 'error');
+                showResponse('⚠️ Both Phone Number and State are required.');
+                return;
+            }
+            if (!/^\d{10}$/.test(phoneNumber)) {
+                setStatus('Error', 'error');
+                showResponse('⚠️ Phone number must be exactly 10 digits (no country code).');
+                return;
+            }
+            if (stateCode.length !== 2) {
+                setStatus('Error', 'error');
+                showResponse('⚠️ Please select a valid state.');
+                return;
+            }
+
+            // Backend concatenation: prepend +1 to the 10-digit number
+            const callerId = '+1' + phoneNumber;
+
+            // Build the target Leadtree URL
+            const targetUrl = API_URL
+                + '?caller_id=' + encodeURIComponent(callerId)
+                + '&state=' + encodeURIComponent(stateCode.toUpperCase());
+
+            // Route through the proxy
+            const proxiedUrl = PROXY_URL + '?url=' + encodeURIComponent(targetUrl);
+
+            pingBtn.disabled = true;
+            setStatus('Loading…', 'loading');
+            showResponse('⏳ Pinging Leadtree…');
+
+            try {
+                const response = await fetch(proxiedUrl, {
+                    method: 'GET',
+                    headers: {
+                        'x-api-key': API_KEY,
+                        'Accept': 'application/json'
+                    }
+                });
+
+                let data;
+                const rawText = await response.text();
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseErr) {
+                    data = null;
+                }
+
+                if (!response.ok) {
+                    setStatus('Error ' + response.status, 'error');
+                    showResponse(
+                        '⚠️ HTTP Error ' + response.status + ' ' + response.statusText +
+                        '\n\nRaw response:\n' + rawText
+                    );
+                    return;
+                }
+
+                if (data && typeof data.accepted === 'boolean') {
+                    if (data.accepted === true) {
+                        setStatus('Accepted', 'accepted');
+                        const transferNumber = data.transfer_number || '(not provided)';
+                        const expiresIn = data.expires_in !== undefined ? data.expires_in : '(not provided)';
+                        showResponse(
+                            '✅ ACCEPTED — transfer the call\n\n' +
+                            'transfer_number : ' + transferNumber + '\n' +
+                            'expires_in      : ' + expiresIn + ' seconds\n' +
+                            'same caller ID  : ' + callerId + '\n\n' +
+                            'Full response:\n' +
+                            JSON.stringify(data, null, 2)
+                        );
+                    } else {
+                        setStatus('Rejected', 'rejected');
+                        showResponse(
+                            '❌ REJECTED — do NOT send the call\n\n' +
+                            'reason: ' + (data.reason || '(no reason provided)') + '\n\n' +
+                            'Full response:\n' +
+                            JSON.stringify(data, null, 2)
+                        );
+                    }
+                } else {
+                    setStatus('Success', 'success');
+                    showResponse(
+                        '✅ Request succeeded\n\n' +
+                        'Raw response:\n' + rawText
+                    );
+                }
+            } catch (err) {
+                setStatus('Error', 'error');
+                showResponse(
+                    '⚠️ Network / fetch error:\n' +
+                    err.message + '\n\n' +
+                    'Note: The proxy must forward the x-api-key header to the target.'
+                );
+            } finally {
+                pingBtn.disabled = false;
+            }
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const phoneNumber = phoneInput.value.trim();
+            const stateCode = stateInput.value;
+            sendPing(phoneNumber, stateCode);
+        });
+
+        // Allow only digits in the phone field
+        phoneInput.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        resetBtn.addEventListener('click', resetUI);
+
+        window.addEventListener('load', function () {
+            phoneInput.focus();
+        });
+    </script>
+</body>
+</html>
